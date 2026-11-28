@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cookies &amp; Sessions Demo{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🍪 Cookies &amp; Sessions Demo</div>
+    <nav>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('explain') }}">Explain</a>
+      <a href="{{ url_for('inspector') }}">Cookie Inspector</a>
+      <a href="{{ url_for('login_secure') }}">Secure Login</a>
+      <a href="{{ url_for('login_insecure') }}">Insecure Login</a>
+      <a href="{{ url_for('fixation_demo') }}">Session Fixation</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>Educational project #20 &middot; Local teaching tool only &middot; See
+      <code>SECURITY.md</code> before exposing this anywhere but <code>localhost</code>.</p>
+  </footer>
+</body>
+</html>

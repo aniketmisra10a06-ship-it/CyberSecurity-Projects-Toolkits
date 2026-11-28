@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ "Secure" if mode == "secure" else "Insecure" }} Login - Cookies & Sessions Demo{% endblock %}
+{% block content %}
+<h1>{{ "Secure" if mode == "secure" else "Insecure" }} login demo</h1>
+
+{% if mode == "secure" %}
+  <p>
+    This login uses Flask's built-in, cryptographically <strong>signed</strong>
+    session cookie, configured with <code>HttpOnly</code>, <code>SameSite=Lax</code>,
+    and a random session identity. On login, <code>session.clear()</code> is
+    called first to prevent <a href="{{ url_for('explain') }}#session-fixation">session fixation</a>.
+  </p>
+{% else %}
+  <div class="notice notice-warn">
+    <strong>Deliberately insecure, for teaching only.</strong> This login sets
+    a cookie with no <code>HttpOnly</code>, no <code>Secure</code>, no
+    <code>SameSite</code>, and a predictable/sequential session id
+    (<code>demo-session-1000</code>, <code>-1001</code>, ...). Never build a
+    real login like this. See <code>SECURITY.md</code>.
+  </div>
+{% endif %}
+
+{% if error %}
+  <p class="notice notice-error">{{ error }}</p>
+{% endif %}
+
+<form method="post" class="login-form">
+  <label>Username
+    <input type="text" name="username" autocomplete="username" required>
+  </label>
+  <label>Password
+    <input type="password" name="password" autocomplete="current-password" required>
+  </label>
+  <button type="submit">Log in ({{ mode }})</button>
+</form>
+
+<p class="notice notice-warn">
+  Demo credentials: <code>alice / wonderland123</code> or
+  <code>bob / builder456</code>.
+</p>
+
+<p>
+  After logging in, open DevTools &rarr; Application/Storage &rarr; Cookies,
+  or check the <a href="{{ url_for('inspector') }}">Cookie Inspector</a>, and
+  compare against the
+  {% if mode == "secure" %}
+    <a href="{{ url_for('login_insecure') }}">insecure login</a>.
+  {% else %}
+    <a href="{{ url_for('login_secure') }}">secure login</a>.
+  {% endif %}
+</p>
+{% endblock %}

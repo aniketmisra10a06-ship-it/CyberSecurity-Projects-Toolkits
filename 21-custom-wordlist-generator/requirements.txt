@@ -1,0 +1,8 @@
+# No external dependencies required.
+#
+# wordlist_gen.py uses only the Python 3 standard library
+# (argparse, itertools, os, sys, datetime). This file is intentionally
+# empty of package pins; it exists so tooling that expects a
+# requirements.txt (CI, packaging checks, etc.) still finds one.
+#
+# Requirement: Python 3.7+ (no third-party packages needed).

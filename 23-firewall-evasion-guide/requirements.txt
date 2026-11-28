@@ -1,0 +1,7 @@
+# evasion_scan.py uses only the Python standard library
+# (argparse, shlex, shutil, subprocess, sys) — no pip packages required.
+#
+# External system dependency (NOT a pip package):
+#   nmap  -- must be installed separately and available on PATH.
+#   See README.md, "Prerequisites" / "Installing nmap" for install commands
+#   (apt, dnf, pacman, brew, or the Windows installer from nmap.org).

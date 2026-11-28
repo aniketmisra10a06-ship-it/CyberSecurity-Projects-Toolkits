@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Explain - Cookies & Sessions{% endblock %}
+{% block content %}
+<h1>Cookies and Sessions, explained simply</h1>
+
+<h2>1. What is a cookie?</h2>
+<p>
+  HTTP is "stateless" &mdash; by default, a server has no memory of your
+  previous requests. A <strong>cookie</strong> is a small piece of text that
+  the server asks your browser to store (via a <code>Set-Cookie</code>
+  response header), and the browser then sends back automatically on every
+  later request to that same site (via a <code>Cookie</code> request header).
+  That's how a website "remembers" you between page loads.
+</p>
+
+<h2>2. What is a session?</h2>
+<p>
+  A <strong>session</strong> is server-side state tied to one visitor, for
+  example "this visitor is logged in as alice". Since the server can't hold
+  a conversation across stateless requests, it needs a way to recognize the
+  same visitor again. The usual trick:
+</p>
+<ol>
+  <li>Server generates a unique, hard-to-guess <strong>session id</strong>.</li>
+  <li>Server sends that id to the browser in a cookie.</li>
+  <li>Browser sends the cookie back on every request.</li>
+  <li>Server looks up its own stored data (or, as Flask does by default,
+      reads data that was cryptographically signed and embedded in the
+      cookie itself) using that id.</li>
+</ol>
+<p>
+  Flask's built-in <code>session</code> object works the second way: the data
+  (e.g. <code>{"username": "alice"}</code>) is stored directly in the cookie,
+  but <strong>signed</strong> with your app's <code>SECRET_KEY</code> so the
+  browser (or an attacker) can read it but cannot modify it without
+  invalidating the signature.
+</p>
+
+<h2>3. Set-Cookie attributes, one by one</h2>
+<table class="attr-table">
+  <tr><th>Attribute</th><th>What it does</th><th>Why it matters for security</th></tr>
+  <tr>
+    <td><code>HttpOnly</code></td>
+    <td>Hides the cookie from JavaScript (<code>document.cookie</code>).</td>
+    <td>Blocks a huge class of cookie-stealing via XSS (cross-site scripting).
+        If an attacker injects a script into your page, HttpOnly cookies
+        still can't be read by that script.</td>
+  </tr>
+  <tr>
+    <td><code>Secure</code></td>
+    <td>Only send the cookie over HTTPS, never plain HTTP.</td>
+    <td>Stops the cookie leaking over an unencrypted connection, e.g. on
+        public Wi-Fi, where it could be sniffed in transit.</td>
+  </tr>
+  <tr>
+    <td><code>SameSite</code></td>
+    <td><code>Strict</code>, <code>Lax</code>, or <code>None</code>: controls
+        whether the cookie is sent on cross-site requests (e.g. a request
+        triggered from another website).</td>
+    <td>A major defense against CSRF (Cross-Site Request Forgery): with
+        <code>Lax</code> or <code>Strict</code>, a malicious page on
+        <em>evil.example</em> generally cannot make the browser send your
+        session cookie to <em>yourbank.example</em>.</td>
+  </tr>
+  <tr>
+    <td><code>Max-Age</code> / <code>Expires</code></td>
+    <td>How long the browser should keep the cookie. Without either, it's a
+        "session cookie" that disappears when the browser closes.</td>
+    <td>Shorter lifetimes reduce the window in which a stolen cookie is
+        still useful to an attacker.</td>
+  </tr>
+  <tr>
+    <td><code>Path</code></td>
+    <td>Restricts which URL paths on the site get the cookie.</td>
+    <td>Can limit exposure, e.g. keeping an admin cookie scoped to
+        <code>/admin</code> only.</td>
+  </tr>
+  <tr>
+    <td><code>Domain</code></td>
+    <td>Which host(s) the cookie is sent to (e.g. just
+        <code>example.com</code>, or also all subdomains).</td>
+    <td>Setting this too broadly can leak a cookie to subdomains you don't
+        fully trust or control.</td>
+  </tr>
+</table>
+
+<p>
+  Go see these in action on the <a href="{{ url_for('inspector') }}">Cookie
+  Inspector</a> page, and compare the
+  <a href="{{ url_for('login_secure') }}">secure login</a> vs the
+  <a href="{{ url_for('login_insecure') }}">insecure login</a> using your
+  browser's DevTools &rarr; Application/Storage &rarr; Cookies panel.
+</p>
+
+<h2 id="session-fixation">4. Session fixation</h2>
+<p>
+  <strong>Session fixation</strong> is an attack where an attacker tricks a
+  victim into using a session id the attacker already knows, instead of the
+  victim getting a fresh one. For example:
+</p>
+<ol>
+  <li>Attacker visits the site and gets session id <code>ABC123</code> (not yet logged in).</li>
+  <li>Attacker tricks the victim into opening a link that sets the victim's
+      browser cookie to that same <code>ABC123</code> (possible if the site
+      accepts a session id from a URL parameter, or if the attacker can set
+      cookies on the victim's browser some other way).</li>
+  <li>Victim logs in. If the server keeps reusing <code>ABC123</code> as the
+      logged-in session, the attacker &mdash; who already knows that id
+      &mdash; is now <em>also</em> logged in as the victim.</li>
+</ol>
+
+<h3>Vulnerable pattern (do not do this)</h3>
+<pre><code>@app.route("/login", methods=["POST"])
+def login_vulnerable():
+    if check_password(...):
+        # BAD: keeps whatever session id the browser already had,
+        # even if it was handed out (or planted) before login.
+        session["username"] = username
+        return redirect("/dashboard")
+</code></pre>
+
+<h3>Fixed pattern (regenerate on login)</h3>
+<pre><code>@app.route("/login", methods=["POST"])
+def login_fixed():
+    if check_password(...):
+        # GOOD: discard any pre-existing session identity first, then
+        # start a brand new one. An attacker's pre-login session id is
+        # now worthless.
+        session.clear()
+        session["username"] = username
+        return redirect("/dashboard")
+</code></pre>
+<p>
+  This app's <code>/login/secure</code> route uses exactly this fixed
+  pattern (see <code>app.py</code>, function <code>login_secure</code>).
+  The <a href="{{ url_for('fixation_demo') }}">fixation demo page</a> shows
+  a harmless illustration of a pre-auth cookie vs. a post-login session.
+</p>
+
+<h2>5. Session hijacking</h2>
+<p>
+  If an attacker obtains a valid session id/cookie &mdash; by reading it with
+  injected JavaScript (no <code>HttpOnly</code>), sniffing unencrypted
+  traffic (no <code>Secure</code>), or simply guessing it (a predictable id)
+  &mdash; they can present it to the server and be treated as the logged-in
+  user, with no need to know the password. This is called
+  <strong>session hijacking</strong>. The "insecure mode" demo in this app
+  deliberately reproduces the predictable-id version so you can see how easy
+  that would be to exploit.
+</p>
+{% endblock %}

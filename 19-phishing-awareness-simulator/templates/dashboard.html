@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Trainer Dashboard — Phishing Awareness Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include "_banner.html" %}
+
+  <main class="dash-wrap">
+    <div class="dash-card">
+      <div class="dash-header">
+        <h1>Campaign Dashboard</h1>
+        <a href="{{ url_for('trainer_logout') }}" class="logout-link">Log out</a>
+      </div>
+      <p class="tagline">Aggregate event counts only. No individual trainee's typed credentials are ever stored or shown here.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Campaign</th>
+            <th>Page views</th>
+            <th>Form submits (clicks)</th>
+            <th>Click-through rate</th>
+            <th>Last event (UTC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in stats %}
+          <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.views }}</td>
+            <td>{{ s.submits }}</td>
+            <td>{{ s.click_through_rate }}%</td>
+            <td>{{ s.last_event }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

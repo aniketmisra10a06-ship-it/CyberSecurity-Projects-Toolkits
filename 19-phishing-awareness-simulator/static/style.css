@@ -1,0 +1,104 @@
+:root {
+  --bg: #f4f5f7;
+  --card-bg: #ffffff;
+  --text: #22272e;
+  --muted: #5c6773;
+  --accent: #2f5d8a; /* generic neutral blue, not any real brand's color */
+  --border: #d6dbe0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.training-banner {
+  background: #ffcc00;
+  color: #111;
+  font-weight: 700;
+  text-align: center;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  border-bottom: 3px solid #cc9900;
+}
+
+.login-wrap, .teach-wrap, .dash-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.login-card, .teach-card, .dash-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.teach-card, .dash-card {
+  max-width: 720px;
+}
+
+.brand { text-align: center; margin-bottom: 20px; }
+
+.brand-mark {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+h1 { margin: 6px 0; font-size: 1.4rem; }
+h2 { font-size: 1.1rem; }
+
+.tagline, .campaign-note { color: var(--muted); font-size: 0.9rem; }
+
+label { display: block; margin-top: 14px; margin-bottom: 4px; font-size: 0.9rem; }
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 10px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover { opacity: 0.9; }
+
+.fine-print, .disclaimer {
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.error { color: #b00020; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+th { color: var(--muted); font-weight: 600; }
+
+.dash-header { display: flex; justify-content: space-between; align-items: center; }
+.logout-link { font-size: 0.85rem; color: var(--accent); text-decoration: none; }

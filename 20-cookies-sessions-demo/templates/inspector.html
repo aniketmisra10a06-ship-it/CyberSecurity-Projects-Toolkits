@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Cookie Inspector - Cookies & Sessions Demo{% endblock %}
+{% block content %}
+<h1>Cookie Inspector</h1>
+<p>
+  This page reads the <code>Cookie</code> header your browser sent with
+  <em>this very request</em> and lists it below. Nothing here is hidden from
+  you &mdash; it's exactly what the server saw.
+</p>
+
+<h2>Cookies your browser sent just now</h2>
+{% if cookies %}
+  <table class="attr-table">
+    <tr><th>Name</th><th>Value</th></tr>
+    {% for name, value in cookies.items() %}
+    <tr>
+      <td><code>{{ name }}</code></td>
+      <td><code>{{ value }}</code></td>
+    </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p class="notice notice-warn">
+    No cookies were sent with this request. Try
+    <a href="{{ url_for('login_secure') }}">logging in (secure)</a> or
+    <a href="{{ url_for('login_insecure') }}">logging in (insecure)</a> first,
+    then come back to this page.
+  </p>
+{% endif %}
+
+<h2>Live attribute check, on this app's own cookies</h2>
+<table class="attr-table">
+  <tr><th>Cookie</th><th>Present right now?</th><th>Attributes set when issued (see app.py)</th></tr>
+  <tr>
+    <td><code>session</code> (secure mode)</td>
+    <td>{{ "Yes" if has_secure_session else "No (log in via Secure Login first)" }}</td>
+    <td>HttpOnly=True, SameSite=Lax, Secure=False in dev (set True behind HTTPS
+        in production), signed contents, ~30 minute lifetime.</td>
+  </tr>
+  <tr>
+    <td><code>insecure_session_id</code> (insecure mode)</td>
+    <td>{{ "Yes" if has_insecure_session else "No (log in via Insecure Login first)" }}</td>
+    <td>HttpOnly=False, Secure=False, SameSite=None, predictable sequential
+        value, 30 minute Max-Age.</td>
+  </tr>
+</table>
+
+<p>
+  You cannot see <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>,
+  <code>Domain</code> or <code>Path</code> from a server-rendered page like this
+  one &mdash; those flags live in the <code>Set-Cookie</code> <em>response</em>
+  header, not in the <code>Cookie</code> <em>request</em> header the server
+  reads here. To see them directly, open your browser's DevTools:
+</p>
+<ol>
+  <li>Open DevTools (F12 or Ctrl/Cmd+Shift+I).</li>
+  <li>Go to the <strong>Application</strong> (Chrome/Edge) or <strong>Storage</strong>
+      (Firefox) tab, then <strong>Cookies</strong> in the sidebar.</li>
+  <li>Click this site. Compare the <code>session</code> row (after secure
+      login) against the <code>insecure_session_id</code> row (after insecure
+      login): note the <code>HttpOnly</code> and <code>SameSite</code> columns.</li>
+  <li>Or, in the <strong>Network</strong> tab, click the login request and
+      look at the <code>Set-Cookie</code> response header directly.</li>
+</ol>
+<p>
+  Prefer the command line? Run (from the project folder, server running locally):
+</p>
+<pre><code>curl -i -c - -X POST -d "username=alice&amp;password=wonderland123" http://127.0.0.1:5000/login/secure
+curl -i -c - -X POST -d "username=alice&amp;password=wonderland123" http://127.0.0.1:5000/login/insecure</code></pre>
+<p>and compare the two <code>Set-Cookie:</code> lines.</p>
+
+<p><a href="{{ url_for('explain') }}">&larr; Back to the explanation of each attribute</a></p>
+{% endblock %}

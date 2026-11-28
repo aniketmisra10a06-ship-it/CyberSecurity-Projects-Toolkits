@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ "Secure" if mode == "secure" else "Insecure" }} Dashboard{% endblock %}
+{% block content %}
+<h1>{{ "Secure" if mode == "secure" else "Insecure" }} dashboard</h1>
+<p>Welcome, <strong>{{ username }}</strong>! You are logged in via the
+  <strong>{{ mode }}</strong> demo flow.</p>
+
+{% if mode == "secure" %}
+  <p>
+    Your identity is stored in Flask's signed <code>session</code> cookie.
+    Open DevTools and check: it should be <code>HttpOnly</code> (hidden from
+    <code>document.cookie</code>) and <code>SameSite=Lax</code>.
+  </p>
+  <p><a href="{{ url_for('logout_secure') }}">Log out</a></p>
+{% else %}
+  <p>
+    Your session id is <code>{{ sid }}</code> &mdash; notice it's just the
+    previous demo session id plus one. In a real deployment an attacker could
+    simply try nearby ids (<code>demo-session-1001</code>,
+    <code>demo-session-1002</code>, ...) and hijack other people's sessions.
+    This cookie is also readable from JavaScript right now; open your
+    browser console on this page and run <code>document.cookie</code> to see it.
+  </p>
+  <p><a href="{{ url_for('logout_insecure') }}">Log out</a></p>
+{% endif %}
+
+<p><a href="{{ url_for('inspector') }}">Open the Cookie Inspector</a> to see this cookie listed.</p>
+{% endblock %}

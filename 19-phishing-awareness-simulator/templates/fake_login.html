@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ brand }} — Sign In (TRAINING SIMULATION)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include "_banner.html" %}
+
+  <main class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-mark">NW</span>
+        <h1>{{ brand }}</h1>
+        <p class="tagline">Fictional company used for training purposes only</p>
+      </div>
+
+      <h2>Sign in to your account</h2>
+      <p class="campaign-note">Campaign: {{ campaign_name }}</p>
+
+      <form method="post" action="{{ url_for('submit', campaign_slug=campaign_slug) }}">
+        <label for="username">Username or email</label>
+        <input type="text" id="username" name="username" autocomplete="off" placeholder="you@example-corp.test">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="off" placeholder="••••••••">
+
+        <button type="submit">Sign In</button>
+      </form>
+
+      <p class="fine-print">
+        This page belongs to a security-awareness training exercise. Nothing you type here is
+        stored or transmitted anywhere. Do not enter a real password.
+      </p>
+    </div>
+  </main>
+
+  {% include "_banner.html" %}
+</body>
+</html>

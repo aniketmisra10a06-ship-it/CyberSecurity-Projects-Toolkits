@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Training Moment — {{ brand }} Simulation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include "_banner.html" %}
+
+  <main class="teach-wrap">
+    <div class="teach-card">
+      <h1>You just "fell for" a simulated phishing page</h1>
+      <p class="campaign-note">Campaign: {{ campaign_name }}</p>
+
+      <p>
+        Nothing bad happened &mdash; this was a controlled, internal training exercise. No password
+        you typed was stored, logged, or sent anywhere. Only the fact that you submitted the form
+        was recorded, for your security team's awareness reporting.
+      </p>
+
+      <h2>What you should have noticed</h2>
+      <ul>
+        <li><strong>Unfamiliar / mismatched sender or link.</strong> Real phishing emails often come
+          from a look-alike domain or an unexpected sender, and the link text doesn't match where it
+          actually goes. Always hover over links before clicking.</li>
+        <li><strong>Urgency and pressure.</strong> Phrases like "your account will be locked" or
+          "verify immediately" are designed to make you act before you think.</li>
+        <li><strong>A generic or slightly-off login page.</strong> This page used a made-up brand
+          ("{{ brand }}"). Real attackers clone a real company's exact logo and layout &mdash; look
+          closely at the URL in your address bar, not just the page design.</li>
+        <li><strong>Requests for credentials out of context.</strong> Legitimate services rarely ask
+          you to "re-enter your password" from a link in an email or chat message.</li>
+        <li><strong>No HTTPS padlock / wrong domain,</strong> or a domain that is almost but not quite
+          correct (e.g. extra words, hyphens, or a different top-level domain).</li>
+      </ul>
+
+      <h2>What to do next time</h2>
+      <ol>
+        <li>Don't click the link. Navigate to the service directly by typing the known URL or using
+          a bookmark.</li>
+        <li>Report the email to your security team using your organization's "Report Phishing"
+          button or process.</li>
+        <li>If you already entered a real password somewhere suspicious, change it immediately and
+          enable multi-factor authentication.</li>
+      </ol>
+
+      <p class="disclaimer">
+        This exercise is part of an authorized internal security-awareness program. If you have
+        questions about it, contact your security team.
+      </p>
+    </div>
+  </main>
+
+  {% include "_banner.html" %}
+</body>
+</html>

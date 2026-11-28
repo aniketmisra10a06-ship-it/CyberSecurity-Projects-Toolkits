@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Session Fixation Demo{% endblock %}
+{% block content %}
+<h1>Session fixation, illustrated</h1>
+<p>
+  This page just set (or already had) a harmless pre-login cookie named
+  <code>visitor_id</code>. Check your cookies now (DevTools or the
+  <a href="{{ url_for('inspector') }}">Cookie Inspector</a>) and note its value.
+</p>
+<p>
+  Now <a href="{{ url_for('login_secure') }}">log in via the secure flow</a>
+  and come back to the inspector. You'll see a brand new <code>session</code>
+  cookie appear &mdash; it is <strong>not</strong> derived from or related to
+  the <code>visitor_id</code> you had before. That's the fix in action:
+  <code>session.clear()</code> in <code>login_secure()</code> discards any
+  pre-existing session identity before establishing the authenticated one, so
+  an attacker who "fixed" your pre-login session id gains nothing once you
+  authenticate.
+</p>
+<p>Read the full explanation, with vulnerable vs. fixed code, on the
+  <a href="{{ url_for('explain') }}#session-fixation">Explain page</a>.</p>
+{% endblock %}

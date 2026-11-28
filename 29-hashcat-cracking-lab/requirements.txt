@@ -1,0 +1,10 @@
+# This project uses only the Python standard library.
+#
+# generate_hashes.py relies exclusively on: hashlib, argparse, os, secrets, sys
+# (all part of CPython's standard library since Python 3.6+).
+#
+# No third-party Python packages are required to run generate_hashes.py.
+#
+# The `hashcat` binary itself is a separate, external tool (not a Python
+# package) and must be installed on your system -- see README.md for
+# installation instructions.

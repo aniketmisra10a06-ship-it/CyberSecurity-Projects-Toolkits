@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Home - Cookies & Sessions Demo{% endblock %}
+{% block content %}
+<h1>Understanding Cookies and Sessions</h1>
+<p class="lead">
+  This is a small local teaching app that shows, hands-on, how HTTP cookies and
+  server-side sessions work &mdash; and how a few missing settings can turn a
+  convenience feature into a security hole.
+</p>
+
+{% if user %}
+  <div class="notice notice-ok">
+    You are logged in (secure mode) as <strong>{{ user }}</strong>.
+    <a href="{{ url_for('dashboard_secure') }}">Go to dashboard</a> &middot;
+    <a href="{{ url_for('logout_secure') }}">Log out</a>
+  </div>
+{% endif %}
+
+<h2>What you can do here</h2>
+<ul class="card-list">
+  <li>
+    <strong><a href="{{ url_for('explain') }}">Read the explanation</a></strong> &mdash;
+    a beginner-friendly walkthrough of cookies, sessions, and the Set-Cookie
+    attributes (HttpOnly, Secure, SameSite, Max-Age/Expires, Path, Domain).
+  </li>
+  <li>
+    <strong><a href="{{ url_for('inspector') }}">Open the Cookie Inspector</a></strong> &mdash;
+    see exactly what cookies your browser is sending right now, live.
+  </li>
+  <li>
+    <strong><a href="{{ url_for('login_secure') }}">Try the Secure Login</a></strong> &mdash;
+    demo login (alice/bob) using Flask's signed session cookie, configured with
+    HttpOnly + SameSite + a strong random identity.
+  </li>
+  <li>
+    <strong><a href="{{ url_for('login_insecure') }}">Try the Insecure Login</a></strong> &mdash;
+    the same demo login, but the cookie is deliberately set without HttpOnly,
+    without Secure, without SameSite, and with a predictable session id, so
+    you can compare the two in your browser's dev tools.
+  </li>
+  <li>
+    <strong><a href="{{ url_for('fixation_demo') }}">Session fixation mini-demo</a></strong> &mdash;
+    what session fixation is, and how regenerating the session id on login
+    prevents it.
+  </li>
+</ul>
+
+<div class="notice notice-warn">
+  <strong>Demo credentials (local use only):</strong>
+  <code>alice / wonderland123</code> or <code>bob / builder456</code>.
+  These are intentionally simple and public in this repository &mdash; never
+  reuse them anywhere real.
+</div>
+{% endblock %}

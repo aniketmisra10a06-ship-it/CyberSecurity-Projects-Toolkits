@@ -1,0 +1,5 @@
+# requests handles the HTTP "what's my IP" check in check_proxy_setup.py.
+# The [socks] extra pulls in PySocks, which `requests` needs to route
+# requests through a socks5/socks5h:// proxy URL (e.g. a local Tor
+# listener on 127.0.0.1:9050).
+requests[socks]>=2.31.0

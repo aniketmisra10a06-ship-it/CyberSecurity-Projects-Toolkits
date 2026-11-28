@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - File Inclusion Lab</title>
+</head>
+<body>
+  <h1>About This Site</h1>
+  <p>
+    This is a demo page served by the "page" endpoint of our tiny Flask
+    application. It exists purely so that the lab has a few legitimate
+    pages to request, making the normal (non-malicious) use case look
+    plausible: a simple "which page do you want to view?" parameter.
+  </p>
+  <p>
+    In a real (badly written) application, pages like this one might be
+    loaded dynamically from a template name supplied in the URL, e.g.
+    <code>/page?file=about.html</code>. That pattern is convenient for
+    developers, but dangerous if the filename is not validated.
+  </p>
+</body>
+</html>
