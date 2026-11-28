@@ -1,0 +1,37 @@
+[
+  {
+    "category": "Exposed login portals",
+    "query": "intitle:\"login\" site:{domain}",
+    "explanation": "Finds login pages on a domain - useful for an authorized assessor to inventory authentication surfaces, or for a site owner auditing their own exposed admin panels."
+  },
+  {
+    "category": "Exposed directory listings",
+    "query": "intitle:\"index of /\" site:{domain}",
+    "explanation": "Finds open directory listings, which can accidentally expose files never meant to be browsable. Site owners should check for and disable these if unintended."
+  },
+  {
+    "category": "Exposed configuration files",
+    "query": "site:{domain} ext:env OR ext:conf OR ext:config",
+    "explanation": "Looks for common configuration file extensions that are sometimes mistakenly left web-accessible and can contain secrets. A strong signal to a site owner that something needs to be un-published."
+  },
+  {
+    "category": "Exposed documents",
+    "query": "site:{domain} ext:pdf OR ext:docx OR ext:xlsx",
+    "explanation": "Finds publicly indexed documents on a domain - useful for reviewing what an organization has unintentionally published and indexed."
+  },
+  {
+    "category": "Error messages / stack traces",
+    "query": "site:{domain} \"stack trace\" OR \"SQL syntax\"",
+    "explanation": "Finds pages that may be leaking verbose error output, a common sign of improperly handled exceptions that can reveal internal details to any visitor, not just a tester."
+  },
+  {
+    "category": "Subdomain enumeration",
+    "query": "site:*.{domain} -site:www.{domain}",
+    "explanation": "Lists indexed subdomains other than the main www, useful for building an attack-surface inventory of your own organization."
+  },
+  {
+    "category": "Cached/old content",
+    "query": "site:{domain} cache:{domain}",
+    "explanation": "Reviews what a search engine has cached for a domain, which can sometimes include content since removed from the live site but still indexed."
+  }
+]
