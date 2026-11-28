@@ -1,0 +1,35 @@
+# passive_recon.rc - Recon-ng resource script for passive OSINT recon.
+#
+# Usage:
+#   recon-ng -r resource_scripts/passive_recon.rc
+#
+# Before running, edit the DOMAIN variable below to a domain you own or are
+# explicitly authorized to research (see SECURITY.md).
+#
+# This script only loads modules; add `options set SOURCE <domain>` lines per
+# module as needed in interactive mode, or use the Python wrapper
+# (src/run_recon.py) which sets everything programmatically.
+
+workspaces create passive-recon-demo
+workspaces select passive-recon-demo
+
+# --- Domain/hosts recon (passive, OSINT-only) ---
+modules load recon/domains-hosts/hackertarget
+options set SOURCE example.com
+run
+
+modules load recon/domains-hosts/brute_hosts
+options set SOURCE example.com
+run
+
+# --- Contacts/emails (passive, OSINT-only) ---
+modules load recon/domains-contacts/whois_pocs
+options set SOURCE example.com
+run
+
+# --- Reporting ---
+modules load reporting/csv
+options set FILENAME ./output/passive_recon_report.csv
+run
+
+exit

@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "An email claims to be from IT, says your password 'expires in 1 hour', and includes a link to a login page to 'verify your account now'.",
+    "is_suspicious": true,
+    "tactic": "Urgency + credential phishing",
+    "explanation": "Artificial time pressure pushes you to act before thinking. Legitimate IT password-expiry notices rarely demand action within the hour via an emailed link - go to the known internal portal directly instead of clicking."
+  },
+  {
+    "scenario": "A coworker you recognize from your floor holds the secure door open for you as you both walk in with your hands full of coffee.",
+    "is_suspicious": false,
+    "tactic": "N/A (normal courtesy)",
+    "explanation": "Common courtesy toward someone you recognize as a genuine coworker is not inherently a security issue - the concern (tailgating) is letting in someone you don't recognize or can't verify, especially without badge-in."
+  },
+  {
+    "scenario": "Someone in a hi-vis vest says they're 'here to fix the server room AC' and asks you to badge them into a restricted area because they 'forgot their access card'.",
+    "is_suspicious": true,
+    "tactic": "Pretexting + tailgating",
+    "explanation": "A costume/uniform and a plausible story are classic pretexting. Verify through official channels (call the facilities desk, check a work order) before granting access, regardless of how legitimate someone looks."
+  },
+  {
+    "scenario": "A caller claiming to be from your bank's fraud department asks you to 'confirm your identity' by reading back the one-time code that was just texted to you.",
+    "is_suspicious": true,
+    "tactic": "Vishing (voice phishing) + OTP interception",
+    "explanation": "Real banks never ask you to read back a one-time code - that code exists specifically so only you can authorize an action. Hang up and call the number on the back of your card instead."
+  },
+  {
+    "scenario": "You find a USB drive labeled 'Q4 Salaries - Confidential' in the parking lot and plug it into your work laptop to find the owner.",
+    "is_suspicious": true,
+    "tactic": "Baiting",
+    "explanation": "Curiosity-driven baiting is a well-known attack vector - the drive may run malware automatically or masquerade as a benign file. Hand unknown media to IT/security without plugging it in."
+  },
+  {
+    "scenario": "Your manager sends a message through the company's official chat tool asking you to review a document before a meeting, as usual.",
+    "is_suspicious": false,
+    "tactic": "N/A (routine request through a known channel)",
+    "explanation": "A routine request through an established, authenticated internal channel, consistent with normal work patterns, is not a red flag by itself."
+  },
+  {
+    "scenario": "An urgent email, apparently from the CEO, asks you to buy gift cards for a client 'right now' and email the codes, says they're 'in a meeting and can't talk'.",
+    "is_suspicious": true,
+    "tactic": "Business Email Compromise / CEO fraud + urgency + unavailability",
+    "explanation": "This is a textbook BEC scam: authority + urgency + an unusual, hard-to-reverse payment method (gift cards) + an excuse for why you can't verify by phone. Always verify unusual financial requests through a separate, known channel."
+  },
+  {
+    "scenario": "A survey email from a vendor you've worked with for years asks for your opinion, with no links to click and no login required - just reply-to-answer.",
+    "is_suspicious": false,
+    "tactic": "N/A (low-risk, no credential or financial ask)",
+    "explanation": "No credentials, payments, or sensitive data are requested, and the sender relationship is established - still good practice to verify sender address matches past correspondence, but this isn't a typical high-risk pattern."
+  },
+  {
+    "scenario": "A LinkedIn message from a 'recruiter' you don't know asks you to download a 'coding challenge' zip file and run it to apply for a dream job.",
+    "is_suspicious": true,
+    "tactic": "Pretexting + malicious attachment baiting",
+    "explanation": "Unsolicited job offers that require running an unknown executable are a known malware-delivery pattern. Legitimate technical assessments are usually done through established platforms, not an emailed/DM'd zip file."
+  },
+  {
+    "scenario": "A popup on your work computer says 'Your computer is infected! Call this number immediately for support.'",
+    "is_suspicious": true,
+    "tactic": "Scareware / tech-support scam",
+    "explanation": "Fear-based urgency plus a phone number to call (instead of your actual IT department) is a classic tech-support scam pattern designed to get you to grant remote access or pay for fake 'support'."
+  }
+]
