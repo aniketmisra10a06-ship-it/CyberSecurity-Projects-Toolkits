@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Byte Harbor - Welcome</title>
+  <!--
+    Dev note: the harbor master said the control room login is "whatever
+    the harbor_session cookie claims you are." Seems trust-y but not my
+    problem. -- reminder left in by a sleepy dev, not meant to ship.
+  -->
+</head>
+<body>
+  <h1>Welcome to Byte Harbor</h1>
+  <p>A quiet little port town with a very chatty cookie.</p>
+
+  {% if is_admin %}
+    <p>Welcome back, admin {{ user }}. The <a href="/control-room">control room</a> awaits.</p>
+  {% else %}
+    <p>You are currently signed in as: <strong>{{ user }}</strong> (not an admin).</p>
+    <p>Only harbor admins may enter the <a href="/control-room">control room</a>.</p>
+  {% endif %}
+
+  <hr>
+  <p><small>Tip: open your browser dev tools and look at the response headers and this page's
+  HTML source. Also, cookies are just data your browser hands back to the server... and
+  the server here believes whatever that data says.</small></p>
+
+  <p><a href="/submit">Submit a flag</a></p>
+</body>
+</html>

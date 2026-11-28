@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  byte-harbor-ctf:
+    build: .
+    container_name: byte-harbor-ctf
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+    restart: unless-stopped

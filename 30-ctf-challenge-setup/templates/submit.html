@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Byte Harbor - Submit Flag</title></head>
+<body>
+  <h1>Submit Your Flag</h1>
+  <form id="flagForm">
+    <input type="text" id="flag" name="flag" placeholder="flag{...}" size="50">
+    <button type="submit">Submit</button>
+  </form>
+  <p id="result"></p>
+
+  <script>
+    document.getElementById('flagForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const flag = document.getElementById('flag').value;
+      const res = await fetch('/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ flag: flag })
+      });
+      const data = await res.json();
+      document.getElementById('result').textContent = data.message;
+    });
+  </script>
+
+  <p><small>Prefer curl? <code>curl -X POST -H "Content-Type: application/json" -d '{"flag":"flag{...}"}' http://localhost:5000/submit</code></small></p>
+</body>
+</html>
